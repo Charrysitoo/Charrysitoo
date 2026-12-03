@@ -1,0 +1,59 @@
+---
+const areas = [
+  {
+    title: 'Desarrollo web',
+    description: 'Creo sitios e interfaces que se adaptan a móviles y escritorio.',
+    tools: 'Astro o React',
+    illustration: 'web',
+  },
+  {
+    title: 'Edición de vídeo',
+    description: 'Monto y edito vídeos para contenido digital.',
+    tools: 'Kdenlive, Remotion y Blender',
+    illustration: 'video',
+  },
+  {
+    title: 'Diseño de posts',
+    description: 'Diseño piezas gráficas para publicaciones en redes sociales.',
+    tools: 'Canva, GIMP e Inkscape',
+    illustration: 'posts',
+  },
+];
+---
+
+<section
+  id="work"
+  aria-labelledby="work-title"
+  class="scroll-mt-24 border-y border-charrys-blue/15 bg-linear-to-br from-charrys-lime/10 to-charrys-blue/8 px-5 py-14 sm:px-10 sm:py-20"
+>
+  <div class="mx-auto max-w-5xl text-center">
+    <h2 id="work-title" class="text-[clamp(2.5rem,2rem+2vw,3.75rem)] leading-none font-bold tracking-tight text-balance">
+      Lo que hago
+    </h2>
+    <p class="mx-auto mt-5 max-w-[58ch] text-lg leading-relaxed text-pretty text-slate-700">
+      Me encanta crear y hago uso intensivo de Codex, aprovechandolo en mi día a día para crear todo tipo de cosas interesantes
+    </p>
+
+    <ul class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+      {areas.map(({ title, description, tools, illustration }) => (
+        <li>
+          <img
+            src={`/assets/images/work/${illustration}-120.webp`}
+            srcset={`/assets/images/work/${illustration}-120.webp 120w, /assets/images/work/${illustration}-240.webp 240w`}
+            sizes="(min-width: 64rem) 120px, 96px"
+            alt=""
+            width="120"
+            height="120"
+            loading="lazy"
+            decoding="async"
+            class="mx-auto size-24 object-contain lg:size-30"
+          />
+          <h3 class="mt-4 text-xl leading-tight font-bold">{title}</h3>
+          <p class="mx-auto mt-2 max-w-[36ch] leading-relaxed text-pretty text-slate-700">{description}</p>
+          <p class="mt-2 font-mono text-sm leading-relaxed text-[#164c71]">{tools}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+

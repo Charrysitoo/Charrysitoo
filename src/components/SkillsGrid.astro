@@ -1,0 +1,37 @@
+---
+const skills = [
+  { name: 'HTML', icon: 'html5.svg', color: '#e64e27', value: 100 },
+  { name: 'CSS', icon: 'css.svg', color: '#663398', value: 100 },
+  { name: 'JavaScript', icon: 'javascript.svg', color: '#f0db4e', value: 100 },
+  { name: 'React', icon: 'react_light.svg', color: '#087a9d', value: 100 },
+  { name: 'MongoDB', icon: 'mongodb-icon-dark.svg', color: '#00ed61', value: 100, iconWidth: 30 },
+  { name: 'Astro', icon: 'astro-icon-light.svg', color: '#e63896', value: 50, iconWidth: 50 },
+  { name: 'TailwindCSS', icon: 'tailwindcss.svg', color: '#41bafc', value: 50 },
+  { name: 'Codex', icon: 'Codex.png', color: '#7d9aff', value: 50 },
+];
+---
+
+<section id="skills" aria-labelledby="skills-title" class="flex scroll-mt-24 flex-col items-center px-5 py-[50px]">
+  <h2 id="skills-title" class="m-2.5 text-[2.5rem] leading-tight font-bold">Habilidades</h2>
+  <ul class="mt-5 grid w-full max-w-[21.25rem] grid-cols-2 gap-5 md:max-w-[43.75rem] md:auto-rows-[minmax(12rem,auto)] md:grid-cols-4">
+    {skills.map(({ name, icon, color, value, iconWidth }) => (
+      <li
+        class="flex min-w-0 flex-col items-center justify-center rounded-[10px] border-[5px] bg-white px-2 py-[25px] shadow-site hover:shadow-[0_8px_20px_rgb(0_0_0/30%)] motion-safe:transition motion-safe:duration-300 motion-safe:hover:-translate-y-[5px]"
+        style={{ borderColor: color }}
+      >
+        <img src={`/assets/images/${icon}`} alt="" loading="lazy" class="h-20 w-full max-w-[70px] object-contain" style={iconWidth ? { width: `${iconWidth}px` } : undefined} />
+        <h3 class="mt-2.5 max-w-full text-center text-base leading-tight font-bold wrap-anywhere min-[380px]:text-xl">{name}</h3>
+        <div
+          class="mt-2 h-2 w-full max-w-[100px] shrink-0 overflow-hidden rounded-full bg-[#e0e0e0]"
+          role="meter"
+          aria-label={`Nivel de ${name}`}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={value}
+        >
+          <div class:list={['h-full rounded-full', value === 100 ? 'w-full bg-[#2ecc71]' : 'w-1/2 bg-[#f1c40f]']}></div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

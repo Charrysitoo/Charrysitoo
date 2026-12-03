@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ProfileBanner from '../components/ProfileBanner.astro';
+import SkillsGrid from '../components/SkillsGrid.astro';
+import WorkSection from '../components/WorkSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout>
+  <SiteHeader />
+
+  <main>
+    <ProfileBanner />
+
+    <section id="about" aria-labelledby="about-title" class="flex scroll-mt-24 flex-col items-center px-5 py-[50px] text-center">
+      <p class="m-2.5 text-lg font-bold">¡Buenísimas buenas buenas!</p>
+      <h1 id="about-title" class="m-2.5 text-[clamp(1.75rem,1.15rem+3vw,2.5rem)] leading-tight font-bold text-balance">Me presento, soy David Charrys</h1>
+      <p class="m-2.5 text-lg font-bold">Bachiller Bilingüe (C1), Jóven CreaTIvo 2026 y Tnc. Auxiliar de Sistemas</p>
+
+      <div class="mx-2.5 mt-[50px] mb-2.5 max-w-[40rem] space-y-8 leading-loose">
+        <p>
+          Desarrollador Full-Stack independiente y autodidacta, sumergido en el mundo de la informática desde los 14 años, también
+          creador de contenido digital. Aspirante a estudiar Ing. de Sistemas y Computación.
+        </p>
+        <p>
+          Charrysito es mi personalidad en línea, el reflejo de mi deseo por conectar con las personas, a través de la cual promuevo
+          la educación informática y la innovación. Ayudo a personas y negocios a impulsarse haciendo uso de la tecnología.
+        </p>
+      </div>
+    </section>
+
+    <SkillsGrid />
+    <WorkSection />
+    <ContactSection />
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

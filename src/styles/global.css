@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cascadia Code";
+  src: url("/assets/fonts/CascadiaCodePL-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Onest", sans-serif;
+  --font-mono: "Cascadia Code", monospace;
+  --color-charrys-lime: #abca0a;
+  --color-charrys-blue: #0070cc;
+  --color-charrys-yellow: #fffb00;
+  --color-charrys-navy: #142745;
+  --shadow-site: 0 4px 10px rgb(0 0 0 / 25%);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}

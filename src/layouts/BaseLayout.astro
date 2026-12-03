@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+
+const title = 'Charrysito - Divulgador Informático';
+const description = 'Página oficial de Charrysito, programador y divulgador informático de Colombia';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL('/assets/images/Charrysito-Banner.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Charrysito" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:domain" content={canonical.hostname} />
+    <meta name="twitter:url" content={canonical} />
+    <meta name="twitter:title" content="Charrysito" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-white font-sans text-black">
+    <slot />
+  </body>
+</html>

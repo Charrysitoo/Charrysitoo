@@ -1,0 +1,32 @@
+---
+import { socials } from '../data/socials';
+
+const featuredProfiles = socials.filter(({ name }) => ['Instagram', 'TikTok', 'GitHub', 'LinkedIn'].includes(name));
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-charrys-navy px-5 py-3 text-white sm:px-10">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:justify-between sm:gap-x-6">
+    <img
+      src="/assets/images/Charrysito-Letter.png"
+      alt="Charrysito"
+      width="1997"
+      height="246"
+      loading="lazy"
+      class="h-auto w-32 max-w-full sm:w-40"
+    />
+    <p class="text-xs text-blue-100 sm:text-sm">© {year} David Charrys</p>
+    <nav aria-label="Redes sociales" class="w-full sm:w-auto">
+      <ul class="flex flex-wrap justify-center">
+        {featuredProfiles.map(({ name, icon, href }) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener noreferrer" class="grid size-11 place-items-center rounded-md hover:bg-white/10">
+              <img src={`/assets/images/${icon}`} alt={name} class="h-5 w-auto" />
+              <span class="sr-only"> (se abre en otra pestaña)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</footer>
